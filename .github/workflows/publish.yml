@@ -19,7 +19,13 @@ jobs:
   publish:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      # actions/checkout does not handle repositories with SHA-256 object names; fetch with git directly.
+      - name: Checkout
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "${{ github.event_name == 'pull_request' && github.ref || github.sha }}"
+          git checkout -q FETCH_HEAD
 
       - uses: actions/setup-python@v6
         with:
