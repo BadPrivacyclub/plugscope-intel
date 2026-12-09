@@ -1,0 +1,25 @@
+id: chimeranft
+name:
+  en: "Chimera NFT"
+  ru: "Chimera NFT"
+severity: suspicious
+first_seen: 2026-10-14
+last_seen: 2026-12-03
+description:
+  en: >-
+    A three-layer loader. The Python runtime is encrypted with a key derived from a server share issued per Telegram user
+    ID by chimera.xarmaq.tech and runs only from memory; the core DEX is an encrypted overlay inside libtdcompat.so,
+    opened by its JNI method nativeOpenCore after debugger checks. The core hooks Telegram to show fake Star Gift messages
+    and rewrite gift replies. The user ID is sent to the licensing server.
+  ru: >-
+    Загрузчик в три слоя. Python-рантайм зашифрован ключом из серверной доли, которую chimera.xarmaq.tech выдает под
+    каждый Telegram ID, и запускается только из памяти; ядро DEX спрятано зашифрованным оверлеем в libtdcompat.so и
+    открывается JNI-методом nativeOpenCore после проверок отладчика. Ядро хукает Telegram, чтобы показывать поддельные
+    Star Gift и переписывать ответы на подарки. ID пользователя уходит на сервер лицензий.
+techniques: [server_keyed_payload, native_overlay, anti_debug, telegram_hooks, user_id_exfiltration]
+indicators:
+  - {type: domain, value: chimera.xarmaq.tech, role: license_server, confidence: high, status: unknown}
+  - {type: url_path, value: /api/v1/key/, role: license_server, confidence: medium, status: unknown, note: "key request with ?uid="}
+  - {type: string, value: "CHIMERA_CONTAINER_V3", role: marker, confidence: high, status: unknown, note: "footer of the native container"}
+  - {type: string, value: "eblannft-key/1", role: marker, confidence: high, status: unknown, note: "User-Agent of the key request"}
+  - {type: token, value: 6ef78976213eb13982ee124c373b74411dd5cbf35e7250ab, role: token, confidence: high, status: unknown, note: "X-Plugin-Key"}

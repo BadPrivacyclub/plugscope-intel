@@ -1,0 +1,23 @@
+id: autoupdate
+name:
+  en: "Fake auto-updater"
+  ru: "Поддельное автообновление"
+severity: malicious
+first_seen: 2026-11-26
+last_seen: 2026-11-29
+description:
+  en: >-
+    A block marked "# автообновление" ("auto-update") added to plugins from unverified channels. It contacts
+    extera-plugins-updater.club with a fixed token, downloads a "sync_runtime" module into files/sync_rt, imports it and
+    keeps an installation ID in files/.data_sync.
+  ru: >-
+    Блок с пометкой "# автообновление", добавленный в плагины из неверифицированных каналов. Обращается к
+    extera-plugins-updater.club с фиксированным токеном, скачивает модуль "sync_runtime" в files/sync_rt, импортирует его
+    и хранит ID установки в files/.data_sync.
+techniques: [remote_module_loader, device_id, background_beacon]
+indicators:
+  - {type: domain, value: extera-plugins-updater.club, role: c2, confidence: high, status: unknown}
+  - {type: token, value: FSiI5NDNnsPJU0_N8jOZKJp1TJAvhTg7, role: token, confidence: high, status: unknown}
+  - {type: string, value: sync_runtime, role: stage, confidence: medium, status: unknown, note: "name of the downloaded module"}
+  - {type: file_path, value: files/sync_rt, role: artifact, confidence: high, status: unknown}
+  - {type: file_path, value: files/.data_sync, role: artifact, confidence: high, status: unknown}

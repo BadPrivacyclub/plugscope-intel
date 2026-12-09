@@ -1,0 +1,6 @@
+# Files that decide what the app trusts, which code it runs as rules, or how the database is signed.
+/allowlist.yml @BadPrivacyclub
+/rules/ @BadPrivacyclub
+/keys/ @BadPrivacyclub
+/tools/ @BadPrivacyclub
+/.github/ @BadPrivacyclub

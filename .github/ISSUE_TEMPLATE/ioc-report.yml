@@ -1,0 +1,38 @@
+name: Report indicators / Сообщить об индикаторах
+description: Addresses, tokens, hashes or files of a malicious or suspicious plugin. / Адреса, токены, хеши или файлы вредоносного или подозрительного плагина.
+labels: [indicators]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach working malware as a plain file and do not post data of victims (phone numbers, user IDs, messages).
+        Не прикладывайте рабочую малварь открытым файлом и не публикуйте данные жертв (телефоны, ID, сообщения).
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin name and version / Название и версия плагина
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 of the plugin file / SHA-256 файла плагина
+    validations:
+      required: true
+  - type: textarea
+    id: indicators
+    attributes:
+      label: Indicators / Индикаторы
+      description: One per line, e.g. "domain evil.example", "ip 203.0.113.5", "token ABC...", "url https://...". PlugScope's "Suggest indicators" button fills this in.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What it does / Что делает
+      description: A PlugScope report summary or your own analysis. / Сводка отчета PlugScope или свой разбор.
+  - type: input
+    id: source
+    attributes:
+      label: Where it was distributed / Где распространялся

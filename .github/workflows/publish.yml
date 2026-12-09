@@ -1,0 +1,51 @@
+name: Publish
+
+# Builds the database from main, signs it with the Ed25519 key kept in the INTEL_SIGNING_KEY secret, checks the
+# signature against the public key in the repository and publishes it as the latest release, where the app fetches it.
+on:
+  push:
+    branches: [main]
+    paths: ["campaigns/**", "hashes/**", "allowlist.yml", "rules/**", "tools/**", "keys/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Dependencies
+        run: pip install pyyaml==6.0.2 cryptography==44.0.2
+
+      - name: Build and sign
+        env:
+          INTEL_SIGNING_KEY: ${{ secrets.INTEL_SIGNING_KEY }}
+        run: |
+          python tools/intel.py check
+          python tools/intel.py build --out dist --require-signature
+          python tools/intel.py verify dist
+
+      - name: Release notes
+        run: |
+          curl -fsSL "https://github.com/${{ github.repository }}/releases/latest/download/intel.json" -o published.json || echo '{}' > published.json
+          VERSION=$(python -c "import json;print(json.load(open('dist/index.json'))['version'])")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          python tools/intel.py diff published.json dist/intel.json > dist/notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "intel-$VERSION" dist/intel.json dist/intel.json.sig dist/index.json \
+            --title "Database $VERSION" --notes-file dist/notes.md --latest

@@ -1,0 +1,25 @@
+# Plugins confirmed clean. An allowlisted hash keeps behaviour findings but drops static "capability" ones.
+# Hosts listed here do not count as unusual network destinations. Changes need a maintainer review.
+hashes:
+  - {sha256: 07fd3e2135b7d098123ce43c564e4766d396bf9971392763db354f23c389afa5, name: "download_eta.plugin", reason: "official channel"}
+  - {sha256: 87caec0fd78d976ad197678c0a1a6e0094b0f6fc9b36c546c59e25a4c55731d7, name: "glass_bubbles.plugin", reason: "official channel"}
+  - {sha256: 203a312127f149b09c92dda0a0efc87c85734926f2451c5ed308ffc88ee68f15, name: "glass_touch.plugin", reason: "official channel"}
+  - {sha256: f578a944c20010f71c69038955363c9c218ba2dd9133976ac94cea56ae9f8bff, name: "glassify.plugin", reason: "official channel"}
+  - {sha256: 696b8af2a02fcdbc13f3b84b1acc5c25084f7b0208d771555097cef1768521ba, name: "headerly_m3e.elyx", reason: "official channel"}
+  - {sha256: c7818f0d1b19a8031db55bb57c7941158838d3aaec3ea4142897f1508e1fb22a, name: "ios_chat_list.plugin", reason: "official channel"}
+  - {sha256: 42d03a66a19095c988a0efda62621ec3b449ad71f748458832bf0765c0c9f2ed, name: "ios_circle.plugin", reason: "official channel"}
+  - {sha256: 374fac3515c13112d728a066afc0d7bea182dea6304b6ae0dce2d440253cad9d, name: "ios_message_menu.plugin", reason: "official channel"}
+  - {sha256: 252c3c7015fb8f4fb523cd3a1142d0fa2dfc3701a4a823ce6020968dd40762f4, name: "live_wallpaper.plugin", reason: "official channel"}
+  - {sha256: c713a075bc846b7191d2a86750daa7fc9121f6ee342ffa8d784b704201beb23a, name: "phone_region.plugin", reason: "official channel"}
+  - {sha256: f72ef053aa1a06e30f9582751713761b608e6ce18f224d2fec3c71f90b39807a, name: "pills_row_etg.plugin", reason: "official channel"}
+  - {sha256: c36cb0f9615b1b0f78e8d6554e1700bfcd3ba950cee87e61a627685742ef627f, name: "quiet_burst.plugin", reason: "official channel"}
+  - {sha256: f9aa022338be03043614eeac7cc20c42815ad706f6b92d7686eddf3b04976efe, name: "re_extera_dex (1).plugin", reason: "official channel"}
+  - {sha256: f1cae13280fdca8d82e2820f9bff6b23f458dd6662f12a2aad240926b6fddc00, name: "re_extera_dex.plugin", reason: "official channel"}
+  - {sha256: 1d416b1b8710dd77e6ebc205b182c21265a761568a088e8617dab33c2ff1283d, name: "re_extera_loader.plugin", reason: "official channel"}
+  - {sha256: db1ccc3c5da8841aad869ea4838c62a81b2a6911f708bae1b7deab9c0ecaa0bc, name: "sn.plugin", reason: "official channel"}
+  - {sha256: f42e81ea1e1716b8f12b8005afe5cb692c930b8de38cc62a0a520b91968d4264, name: "visual_ecstasy.plugin", reason: "official channel"}
+  - {sha256: 5f8b2658f1a3fc0996420735ac58293a7663b37956ef0ea4d0b2cc13f6ff2c8a, name: "wallet_bank_cards.plugin", reason: "official channel"}
+  - {sha256: e5d45d51548405fed4c3b1d5648758bc5d6b51e7a0ea38adeff1b4e6e14a99c7, name: "x_pins.plugin", reason: "official channel"}
+  - {sha256: 773e4ac1461bdfa6e33925b48aa9e3d3565be3f89c5b0f9228e47d6c6ef54830, name: "zwyBirthdaysPill.elyx", reason: "official channel"}
+  - {sha256: 56c896262f827f0a341e291812e58e368f87a26004d71bafb8133ab83c8d34b9, name: "zwylib-3.1.0.elyx", reason: "official channel"}
+hosts: []

@@ -1,0 +1,20 @@
+# Extra PlugScope rules delivered with the database. Same format as guest/harness/rules.yaml in PlugScope;
+# ids must start with "intel_". They are added to the app's rules on the next scan.
+rules:
+  - id: intel_user_keyed_payload
+    title: Код расшифровывается ключом, который сервер выдает под Telegram ID
+    title_en: Code is decrypted with a key the server issues per Telegram ID
+    severity: high
+    category: stealth
+    description: Плагин запрашивает часть ключа у сервера, передавая ID пользователя; без сервера его код нельзя проверить.
+    description_en: The plugin requests part of its key from a server, sending the user ID; its code cannot be checked without the server.
+    match:
+      source: '/api/v1/key/[^\s"'']*\?uid=|server_share'
+
+  - id: intel_xor_stub
+    title: Заглушка, расшифровывающая код XOR-ключом
+    title_en: Stub that decrypts code with an XOR key
+    severity: medium
+    category: stealth
+    match:
+      source: 'bytes\(\s*\w+\s*\^\s*\w+\[\s*\w+\s*%\s*len\(\s*\w+\s*\)\s*\]\s+for\s+\w+\s*,\s*\w+\s+in\s+enumerate\('

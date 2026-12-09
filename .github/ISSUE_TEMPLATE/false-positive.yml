@@ -1,0 +1,21 @@
+name: False positive / Ложное срабатывание
+description: A clean plugin is flagged, or a database entry is wrong. / Чистый плагин помечается опасным или запись в базе ошибочна.
+labels: [false-positive]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin name, version and SHA-256 / Название, версия и SHA-256 плагина
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: Database entry or rule id / Запись в базе или id правила
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is wrong / Почему это ошибка
+      description: Where the plugin comes from and what the flagged behaviour actually is. / Откуда плагин и что на самом деле делает отмеченное поведение.
+    validations:
+      required: true

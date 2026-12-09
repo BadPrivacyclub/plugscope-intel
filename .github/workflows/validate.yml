@@ -1,0 +1,48 @@
+name: Validate
+
+# Runs on every pull request and push: schema and format checks, a test build and a summary of what the change adds
+# or removes compared with the published database.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Dependencies
+        run: pip install pyyaml==6.0.2 cryptography==44.0.2
+
+      - name: Check sources
+        run: python tools/intel.py check
+
+      - name: Test build
+        run: python tools/intel.py build --out dist
+
+      - name: Changes against the published database
+        run: |
+          curl -fsSL "https://github.com/${{ github.repository }}/releases/latest/download/intel.json" -o published.json || echo '{}' > published.json
+          python tools/intel.py diff published.json dist/intel.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Sensitive files
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "${{ github.base_ref }}"
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}" HEAD -- allowlist.yml rules keys tools .github || true)
+          if [ -n "$changed" ]; then
+            {
+              echo "### Needs a maintainer review"
+              echo "This pull request changes files that decide what the app trusts or how the database is built:"
+              echo "$changed" | sed 's/^/- /'
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

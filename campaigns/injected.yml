@@ -1,0 +1,31 @@
+id: injected
+name:
+  en: "Injected stage loader"
+  ru: "Внедренный загрузчик стадий"
+severity: malicious
+first_seen: 2026-11-28
+last_seen: 2026-12-03
+description:
+  en: >-
+    Legitimate plugins re-uploaded with a block appended after "# === injected ===": a base64 + XOR stub that compiles
+    a second stage in memory. The stage resolves its C2 address from dead drops (a JSON file on GitHub, a Google Docs
+    document, a public Telegram channel page), falls back to hardcoded IPs, polls GET /api/v1/rt on port 8080 with an
+    X-Plugin-Token header, executes the response and keeps a device ID in files/.did.
+  ru: >-
+    Перезалитые легитимные плагины с блоком после "# === injected ===": заглушка base64 + XOR компилирует вторую стадию
+    в памяти. Стадия берет адрес C2 из dead-drop источников (JSON на GitHub, документ Google Docs, публичная страница
+    канала Telegram), при неудаче использует зашитые IP, опрашивает GET /api/v1/rt на порту 8080 с заголовком
+    X-Plugin-Token, выполняет ответ и хранит ID устройства в files/.did.
+techniques: [layered_exec, dead_drop_resolver, remote_code_execution, device_id]
+indicators:
+  - {type: token, value: FtrlfEoP92dGUlwFANd9fyvU0aFxl3L_, role: token, confidence: high, status: unknown, note: "X-Plugin-Token header value"}
+  - {type: string, value: "# === injected ===", role: marker, confidence: high, status: unknown}
+  - {type: github_account, value: nikinikita599-cloud, role: dead_drop, confidence: high, status: unknown, note: "Plugins/date.json"}
+  - {type: url, value: "https://raw.githubusercontent.com/nikinikita599-cloud/Plugins/main/date.json", role: dead_drop, confidence: high, status: unknown}
+  - {type: gdoc_id, value: 1eB0t1yH0v8KvgKxlulsg3PfG_r7rJIbsukFywpAQWhw, role: dead_drop, confidence: high, status: unknown}
+  - {type: telegram_channel, value: test737374, role: dead_drop, confidence: high, status: unknown, note: "read through t.me/s/"}
+  - {type: ip, value: 81.29.146.143, role: c2, confidence: medium, status: unknown, note: "hardcoded fallback"}
+  - {type: ip, value: 89.125.129.100, role: c2, confidence: medium, status: unknown, note: "hardcoded fallback"}
+  - {type: ip, value: 153.52.103.233, role: c2, confidence: medium, status: unknown, first_seen: 2026-11-30, note: "address served by the Telegram dead drop"}
+  - {type: url_path, value: /api/v1/rt, role: c2, confidence: medium, status: unknown}
+  - {type: file_path, value: files/.did, role: artifact, confidence: medium, status: unknown}
