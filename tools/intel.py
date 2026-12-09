@@ -371,10 +371,15 @@ def cmd_verify(args):
 
 def cmd_diff(args):
     def load(path):
+        empty = {"indicators": [], "hashes": [], "rules": [], "allowlist": {"hashes": [], "hosts": []}, "campaigns": []}
         try:
-            return json.loads(Path(path).read_bytes())
+            data = json.loads(Path(path).read_bytes())
         except Exception:
-            return {"indicators": [], "hashes": [], "rules": [], "allowlist": {"hashes": [], "hosts": []}, "campaigns": []}
+            return empty
+        # The first publication compares against nothing: fill whatever the old file lacks.
+        merged = {**empty, **(data if isinstance(data, dict) else {})}
+        merged["allowlist"] = {**empty["allowlist"], **(merged.get("allowlist") or {})}
+        return merged
 
     old, new = load(args.old), load(args.new)
     lines = ["### Database changes", ""]
