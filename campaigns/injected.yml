@@ -12,16 +12,19 @@ description:
     document, a public Telegram channel page), falls back to hardcoded IPs, polls GET /api/v1/rt on port 8080 with an
     X-Plugin-Token header, executes the response and keeps a device ID in files/.did. An older variant (base64 + XOR + zlib,
     executed in a thread) uses a hardcoded C2 on port 5001 without dead drops; a loader variant in a fake Custom
-    Profile plugin hides its C2 list behind hex, base85, ROT13, base64 and XOR. Older samples were shared by the
-    Malware Blocker database and verified by PlugScope.
+    Profile plugin hides its C2 list behind hex, base85, ROT13, base64 and XOR. That plugin keeps the genuine Custom
+    Profile core DEX of an older release; penis.nothalk.fun is the plugin's own former backend, also named in the
+    original 2.0, and is not part of this campaign. Older samples were shared by the Malware Blocker database and
+    verified by PlugScope.
   ru: >-
     Перезалитые легитимные плагины с блоком после "# === injected ===": заглушка base64 + XOR компилирует вторую стадию
     в памяти. Стадия берет адрес C2 из dead-drop источников (JSON на GitHub, документ Google Docs, публичная страница
     канала Telegram), при неудаче использует зашитые IP, опрашивает GET /api/v1/rt на порту 8080 с заголовком
     X-Plugin-Token, выполняет ответ и хранит ID устройства в files/.did. Старый вариант (base64 + XOR + zlib, выполнение
     в потоке) использует зашитый C2 на порту 5001 без dead-drop; вариант загрузчика в поддельном плагине Custom Profile
-    прячет список C2 за hex, base85, ROT13, base64 и XOR. Старые образцы переданы базой Malware Blocker и проверены
-    PlugScope.
+    прячет список C2 за hex, base85, ROT13, base64 и XOR. В этом плагине лежит настоящее DEX-ядро Custom Profile из
+    старой версии; penis.nothalk.fun - прежний сервер самого плагина, он упоминается и в оригинале 2.0 и к кампании не
+    относится. Старые образцы переданы базой Malware Blocker и проверены PlugScope.
 techniques: [layered_exec, dead_drop_resolver, remote_code_execution, device_id]
 indicators:
   - {type: token, value: FtrlfEoP92dGUlwFANd9fyvU0aFxl3L_, role: token, confidence: high, status: unknown, note: "X-Plugin-Token header value"}
