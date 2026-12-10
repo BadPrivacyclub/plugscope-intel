@@ -35,7 +35,7 @@ artifacts, hashes of known samples, an allowlist of confirmed clean plugins and 
 |----|----------|---------|
 | `injected` | malicious | base64 + XOR stage loader, dead drops on GitHub, Google Docs and Telegram, executes C2 responses |
 | `autoupdate` | malicious | fake auto-updater that downloads and imports `sync_runtime` |
-| `culprit-wiper` | malicious | diagnostics tool whose native library deletes chosen accounts |
+| `culprit-wiper` | malicious | diagnostics plugin whose native library wipes chats and deletes targeted accounts |
 | `chimeranft` | suspicious | server-keyed three-layer loader, native DEX overlay, fake Star Gifts, sends the user ID |
 
 Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
