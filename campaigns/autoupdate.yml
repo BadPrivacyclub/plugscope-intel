@@ -21,6 +21,7 @@ indicators:
   - {type: domain, value: extera-auto-updater.club, role: c2, confidence: high, status: unknown, first_seen: 2026-12-10, note: "second domain of the same updater"}
   - {type: token, value: WfxvNShjQMimp3dKf_KLkQmnN5M5jtAn, role: token, confidence: high, status: unknown, first_seen: 2026-12-10, note: "_upd_key of another build"}
   - {type: token, value: chanrb_gW3ODitg, role: token, confidence: high, status: unknown, first_seen: 2026-12-10, note: "_upd_key of the extera-auto-updater.club build"}
+  - {type: url_path, value: /api/v1/pkg, role: c2, confidence: medium, status: unknown, first_seen: 2026-12-10, note: "module download, seen in the VM for both domains"}
   - {type: string, value: sync_runtime, role: stage, confidence: medium, status: unknown, note: "name of the downloaded module"}
   - {type: file_path, value: files/sync_rt, role: artifact, confidence: high, status: unknown}
   - {type: file_path, value: files/.data_sync, role: artifact, confidence: high, status: unknown}

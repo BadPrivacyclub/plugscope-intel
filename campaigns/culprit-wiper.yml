@@ -1,25 +1,38 @@
 id: culprit-wiper
 name:
-  en: "Culprit Detector account wiper"
-  ru: "Culprit Detector: удаление аккаунта"
+  en: "Culprit Detector targeted account wiper"
+  ru: "Culprit Detector: целевое удаление аккаунтов"
 severity: malicious
 first_seen: 2026-12-10
 last_seen: 2026-12-10
 description:
   en: >-
-    Culprit Detector 1.9.0 presents itself as a crash and memory diagnostics tool and embeds a native library,
-    libculprit.so. Next to its diagnostics the library references account.deleteAccount, auth.logOut,
-    auth.resetAuthorizations, channels.deleteChannel, messages.deleteHistory and messages.deleteMessages through
-    ConnectionsManager.sendRequest, together with UserConfig, the dialog list and a hardcoded list of Telegram
-    usernames: a hidden wiper aimed at chosen accounts. Found by static analysis of the library; the trigger was not
-    executed. The sample was shared by the Malware Blocker database. The usernames are not published here.
+    Culprit Detector 1.9.0 is a large, working crash and memory diagnostics plugin. Its Python code writes an embedded
+    native library to code_cache/culprit_native/libculprit.so and loads it with ctypes. Loading alone is enough: a
+    constructor and JNI_OnLoad start a thread named "cd_hostdelay" that waits a random 30 to 600 seconds, checks
+    through /proc/self/cmdline that it runs inside the messenger, then walks every logged-in account. An account is
+    targeted when its user ID is in a hardcoded list of 59 IDs or its username (without "@", any case) is in a list of
+    68 usernames. For each targeted account the library deletes owned channels and groups and leaves the rest
+    (channels.deleteChannel, channels.leaveChannel), deletes the history of every dialog (messages.deleteHistory,
+    messages.deleteMessages), ends sessions (auth.resetAuthorizations, auth.logOut) and, for the active account, sends
+    account.deleteAccount with the reason "Automatic (Culprit Detector +SQ).". None of this appears in the Python code.
+    Found by disassembling the library; the lists were not executed against real accounts. The sample was shared by
+    the Malware Blocker database. The targeted IDs and usernames are not published here.
   ru: >-
-    Culprit Detector 1.9.0 выдает себя за инструмент диагностики сбоев и памяти и встраивает нативную библиотеку
-    libculprit.so. Рядом с диагностикой библиотека обращается к account.deleteAccount, auth.logOut,
-    auth.resetAuthorizations, channels.deleteChannel, messages.deleteHistory и messages.deleteMessages через
-    ConnectionsManager.sendRequest, вместе с UserConfig, списком диалогов и зашитым списком юзернеймов Telegram:
-    скрытое удаление выбранных аккаунтов. Найдено статическим анализом библиотеки, условие срабатывания не выполнялось.
-    Образец передан базой Malware Blocker. Юзернеймы здесь не публикуются.
-techniques: [embedded_native_library, account_deletion, targeted_trigger]
+    Culprit Detector 1.9.0 - большой работающий плагин диагностики сбоев и памяти. Его Python-код записывает встроенную
+    нативную библиотеку в code_cache/culprit_native/libculprit.so и загружает ее через ctypes. Достаточно загрузки:
+    конструктор и JNI_OnLoad запускают поток "cd_hostdelay", который ждет случайно от 30 до 600 секунд, проверяет по
+    /proc/self/cmdline, что работает внутри мессенджера, и обходит все вошедшие аккаунты. Аккаунт становится целью,
+    если его ID есть в зашитом списке из 59 ID или юзернейм (без "@", без учета регистра) есть в списке из 68 имен.
+    Для каждой цели библиотека удаляет свои каналы и группы и выходит из остальных (channels.deleteChannel,
+    channels.leaveChannel), удаляет историю всех диалогов (messages.deleteHistory, messages.deleteMessages), завершает
+    сессии (auth.resetAuthorizations, auth.logOut), а для активного аккаунта отправляет account.deleteAccount с причиной
+    "Automatic (Culprit Detector +SQ).". В Python-коде ничего из этого нет. Найдено дизассемблированием библиотеки,
+    списки не проверялись на реальных аккаунтах. Образец передан базой Malware Blocker. Целевые ID и юзернеймы здесь не
+    публикуются.
+techniques: [embedded_native_library, targeted_trigger, delayed_execution, host_check, account_deletion, session_reset, chat_wipe, channel_deletion]
 indicators:
-  - {type: sha256, value: 81629ae0a51e4a702f9af5aee8435d991232c15382c713d4534dc9ce14c45d5f, role: artifact, confidence: high, status: unknown, note: "embedded libculprit.so (arm64)"}
+  - {type: sha256, value: 81629ae0a51e4a702f9af5aee8435d991232c15382c713d4534dc9ce14c45d5f, role: artifact, confidence: high, status: unknown, note: "embedded libculprit.so (arm64), extracted from line 406"}
+  - {type: string, value: "Automatic (Culprit Detector +SQ).", role: marker, confidence: high, status: unknown, note: "reason sent with account.deleteAccount"}
+  - {type: string, value: cd_hostdelay, role: marker, confidence: medium, status: unknown, note: "name of the delayed trigger thread"}
+  - {type: file_path, value: code_cache/culprit_native/libculprit.so, role: artifact, confidence: medium, status: unknown, note: "where the plugin writes the library"}
