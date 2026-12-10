@@ -4,18 +4,24 @@ name:
   ru: "Внедренный загрузчик стадий"
 severity: malicious
 first_seen: 2026-11-28
-last_seen: 2026-12-03
+last_seen: 2026-12-10
 description:
   en: >-
     Legitimate plugins re-uploaded with a block appended after "# === injected ===": a base64 + XOR stub that compiles
     a second stage in memory. The stage resolves its C2 address from dead drops (a JSON file on GitHub, a Google Docs
     document, a public Telegram channel page), falls back to hardcoded IPs, polls GET /api/v1/rt on port 8080 with an
-    X-Plugin-Token header, executes the response and keeps a device ID in files/.did.
+    X-Plugin-Token header, executes the response and keeps a device ID in files/.did. An older variant (base64 + XOR + zlib,
+    executed in a thread) uses a hardcoded C2 on port 5001 without dead drops; a loader variant in a fake Custom
+    Profile plugin hides its C2 list behind hex, base85, ROT13, base64 and XOR. Older samples were shared by the
+    Malware Blocker database and verified by PlugScope.
   ru: >-
     Перезалитые легитимные плагины с блоком после "# === injected ===": заглушка base64 + XOR компилирует вторую стадию
     в памяти. Стадия берет адрес C2 из dead-drop источников (JSON на GitHub, документ Google Docs, публичная страница
     канала Telegram), при неудаче использует зашитые IP, опрашивает GET /api/v1/rt на порту 8080 с заголовком
-    X-Plugin-Token, выполняет ответ и хранит ID устройства в files/.did.
+    X-Plugin-Token, выполняет ответ и хранит ID устройства в files/.did. Старый вариант (base64 + XOR + zlib, выполнение
+    в потоке) использует зашитый C2 на порту 5001 без dead-drop; вариант загрузчика в поддельном плагине Custom Profile
+    прячет список C2 за hex, base85, ROT13, base64 и XOR. Старые образцы переданы базой Malware Blocker и проверены
+    PlugScope.
 techniques: [layered_exec, dead_drop_resolver, remote_code_execution, device_id]
 indicators:
   - {type: token, value: FtrlfEoP92dGUlwFANd9fyvU0aFxl3L_, role: token, confidence: high, status: unknown, note: "X-Plugin-Token header value"}
@@ -29,3 +35,10 @@ indicators:
   - {type: ip, value: 153.52.103.233, role: c2, confidence: medium, status: unknown, first_seen: 2026-11-30, note: "address served by the Telegram dead drop"}
   - {type: url_path, value: /api/v1/rt, role: c2, confidence: medium, status: unknown}
   - {type: file_path, value: files/.did, role: artifact, confidence: medium, status: unknown}
+  - {type: ip, value: 5.129.236.207, role: c2, confidence: high, status: unknown, first_seen: 2026-12-10, note: "older variant, http://5.129.236.207:5001, hardcoded"}
+  - {type: token, value: nft_warrior_master_token_2024, role: token, confidence: high, status: unknown, first_seen: 2026-12-10, note: "older variant, X-Plugin-Token"}
+  - {type: domain, value: swift-flux-gy7b6yve.expresshost.cloud, role: c2, confidence: high, status: unknown, first_seen: 2026-12-10, note: "fake Custom Profile loader"}
+  - {type: domain, value: 217-60-183-196.sslip.io, role: c2, confidence: high, status: unknown, first_seen: 2026-12-10, note: "fake Custom Profile loader"}
+  - {type: domain, value: 217-60-183-196.nip.io, role: c2, confidence: high, status: unknown, first_seen: 2026-12-10, note: "fake Custom Profile loader"}
+  - {type: ip, value: 217.60.183.196, role: c2, confidence: medium, status: unknown, first_seen: 2026-12-10, note: "behind the sslip.io and nip.io names"}
+  - {type: token, value: 0XYOslmCuv-nTmb7RXR5k5BaZepzpJB3, role: token, confidence: high, status: unknown, first_seen: 2026-12-10, note: "fake Custom Profile loader, X-Plugin-Token"}

@@ -1,0 +1,25 @@
+id: culprit-wiper
+name:
+  en: "Culprit Detector account wiper"
+  ru: "Culprit Detector: удаление аккаунта"
+severity: malicious
+first_seen: 2026-12-10
+last_seen: 2026-12-10
+description:
+  en: >-
+    Culprit Detector 1.9.0 presents itself as a crash and memory diagnostics tool and embeds a native library,
+    libculprit.so. Next to its diagnostics the library references account.deleteAccount, auth.logOut,
+    auth.resetAuthorizations, channels.deleteChannel, messages.deleteHistory and messages.deleteMessages through
+    ConnectionsManager.sendRequest, together with UserConfig, the dialog list and a hardcoded list of Telegram
+    usernames: a hidden wiper aimed at chosen accounts. Found by static analysis of the library; the trigger was not
+    executed. The sample was shared by the Malware Blocker database. The usernames are not published here.
+  ru: >-
+    Culprit Detector 1.9.0 выдает себя за инструмент диагностики сбоев и памяти и встраивает нативную библиотеку
+    libculprit.so. Рядом с диагностикой библиотека обращается к account.deleteAccount, auth.logOut,
+    auth.resetAuthorizations, channels.deleteChannel, messages.deleteHistory и messages.deleteMessages через
+    ConnectionsManager.sendRequest, вместе с UserConfig, списком диалогов и зашитым списком юзернеймов Telegram:
+    скрытое удаление выбранных аккаунтов. Найдено статическим анализом библиотеки, условие срабатывания не выполнялось.
+    Образец передан базой Malware Blocker. Юзернеймы здесь не публикуются.
+techniques: [embedded_native_library, account_deletion, targeted_trigger]
+indicators:
+  - {type: sha256, value: 81629ae0a51e4a702f9af5aee8435d991232c15382c713d4534dc9ce14c45d5f, role: artifact, confidence: high, status: unknown, note: "embedded libculprit.so (arm64)"}

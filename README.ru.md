@@ -24,6 +24,7 @@
 |----|---------|--------|
 | `injected` | malicious | загрузчик base64 + XOR, dead-drop на GitHub, в Google Docs и Telegram, выполняет ответы C2 |
 | `autoupdate` | malicious | поддельное автообновление, скачивает и импортирует `sync_runtime` |
+| `culprit-wiper` | malicious | инструмент диагностики, нативная библиотека которого удаляет выбранные аккаунты |
 | `chimeranft` | suspicious | загрузчик в три слоя с ключом от сервера, нативный DEX-оверлей, поддельные Star Gift, отправляет ID пользователя |
 
 Помощь приветствуется, см. [CONTRIBUTING.md](CONTRIBUTING.md).
